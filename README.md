@@ -47,6 +47,12 @@ curl -X POST http://127.0.0.1:3000/api/validate \
 ## Run with Docker
 
 ```bash
+docker run --rm -p 3000:3000 ghcr.io/pmostardinha23/muse-devops:latest
+```
+
+Or build it yourself:
+
+```bash
 docker build -t muse-devops .
 docker run --rm -p 3000:3000 muse-devops
 ```
@@ -63,7 +69,7 @@ curl http://127.0.0.1:3000/ready
 
 The Deployment wires `/health` to the liveness probe and `/ready` to the readiness probe, sets resource requests/limits, and runs with a hardened security context: non-root, read-only root filesystem, all capabilities dropped.
 
-> The manifests reference a local `muse-devops:latest` image. In a real cluster, push the image to a registry and update the image name.
+The manifests pull the published image from GHCR: `ghcr.io/pmostardinha23/muse-devops:latest`. Each pipeline run on `main` also publishes an immutable `sha-<commit>` tag, which is the tag to pin in production.
 
 ## Validation pipelines
 
@@ -72,8 +78,9 @@ Every push and pull request to `main` runs:
 - **CI — Lint and test** (`.github/workflows/ci.yml`)
   - Matrix build on Node 20 and 22
   - `npm ci`, `npm audit --audit-level=high`, syntax lint, unit tests with the built-in Node test runner
-- **CI — Docker build and smoke test**
+- **CI — Docker build, smoke test and publish**
   - Builds the image, runs the container, and smoke-tests `/health`, `/ready`, `/api/checks` and `/metrics`
+  - On push to `main` only, publishes the tested image to GHCR as `latest` and `sha-<commit>`, authenticated with the workflow `GITHUB_TOKEN` (`packages: write`)
 - **CI — Validate workflows and manifests**
   - `actionlint` for the GitHub Actions workflows
   - `kubeconform -strict` for the Kubernetes manifests
@@ -113,7 +120,7 @@ Dockerfile
 - [x] Backend-checks API with health, readiness and metrics
 - [x] CI pipeline: lint, tests, audit, Docker smoke test, manifest validation
 - [x] Kubernetes Deployment and Service with probes and hardened security context
-- [ ] Publish the image to GHCR from the pipeline
+- [x] Publish the image to GHCR from the pipeline
 - [ ] GitOps delivery with Argo CD / Flux
 - [ ] Deploy on AWS as part of the Solutions Architect study path
 

@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
         - name: muse-devops
-          image: muse-devops:latest
-          imagePullPolicy: IfNotPresent
+          image: ghcr.io/pmostardinha23/muse-devops:latest
+          imagePullPolicy: Always
           ports:
             - containerPort: 3000
           env:
