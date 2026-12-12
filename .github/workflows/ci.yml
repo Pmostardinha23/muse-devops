@@ -60,7 +60,8 @@ jobs:
 
       - name: Smoke test endpoints
         run: |
-          for i in $(seq 1 15); do
+          for attempt in $(seq 1 15); do
+            echo "health check attempt ${attempt}"
             if curl -fsS http://127.0.0.1:3000/health; then break; fi
             sleep 2
           done
