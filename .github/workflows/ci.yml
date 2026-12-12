@@ -45,9 +45,12 @@ jobs:
         run: npm test
 
   docker:
-    name: Docker build and smoke test
+    name: Docker build, smoke test and publish
     runs-on: ubuntu-latest
     needs: test
+    permissions:
+      contents: read
+      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,6 +80,22 @@ jobs:
       - name: Stop container
         if: always()
         run: docker rm -f muse-devops || true
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish image to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker tag "muse-devops:${{ github.sha }}" "ghcr.io/pmostardinha23/muse-devops:latest"
+          docker tag "muse-devops:${{ github.sha }}" "ghcr.io/pmostardinha23/muse-devops:sha-${{ github.sha }}"
+          docker push "ghcr.io/pmostardinha23/muse-devops:latest"
+          docker push "ghcr.io/pmostardinha23/muse-devops:sha-${{ github.sha }}"
 
   validate:
     name: Validate workflows and Kubernetes manifests
