@@ -1,0 +1,26 @@
+{
+  "name": "muse-devops",
+  "version": "1.0.0",
+  "description": "DevOps portfolio by Pedro Mostardinha — Kubernetes, Docker, CI/CD with GitHub Actions, observability and progressive delivery.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "node scripts/check-syntax.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "devops",
+    "kubernetes",
+    "docker",
+    "github-actions",
+    "ci-cd",
+    "observability"
+  ],
+  "author": "Pedro Mostardinha",
+  "license": "MIT"
+}

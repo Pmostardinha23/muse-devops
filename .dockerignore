@@ -1,0 +1,9 @@
+.git
+.github
+node_modules
+coverage
+test
+scripts
+k8s
+*.md
+.env
