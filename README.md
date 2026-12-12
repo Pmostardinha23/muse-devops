@@ -57,7 +57,7 @@ docker build -t muse-devops .
 docker run --rm -p 3000:3000 muse-devops
 ```
 
-The image runs as the non-root `node` user and defines a `HEALTHCHECK` against `/health`.
+The image runs as the non-root `node` user, defines a `HEALTHCHECK` against `/health`, and removes npm and corepack from the final image: the app has no runtime dependencies, so the package managers and their bundled packages do not need to ship to production.
 
 ## Run on Kubernetes
 

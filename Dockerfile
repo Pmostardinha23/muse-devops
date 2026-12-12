@@ -8,7 +8,14 @@ ENV NODE_ENV=production \
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-RUN npm ci --omit=dev && npm cache clean --force
+# The app has no runtime dependencies and does not need npm at runtime.
+# Removing npm and corepack also removes their bundled packages (such as tar)
+# from the final image, shrinking the attack surface Trivy scans.
+RUN npm ci --omit=dev && npm cache clean --force \
+  && rm -rf /usr/local/lib/node_modules/npm \
+            /usr/local/lib/node_modules/corepack \
+            /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+            /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn*
 
 COPY src ./src
 
