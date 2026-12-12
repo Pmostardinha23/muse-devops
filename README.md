@@ -79,7 +79,7 @@ Every push and pull request to `main` runs:
   - Matrix build on Node 20 and 22
   - `npm ci`, `npm audit --audit-level=high`, syntax lint, unit tests with the built-in Node test runner
 - **CI — Docker build, smoke test and publish**
-  - Builds the image, runs the container, and smoke-tests `/health`, `/ready`, `/api/checks` and `/metrics`
+  - Builds the image, scans it with Trivy (fails on fixable `HIGH`/`CRITICAL` vulnerabilities), runs the container, and smoke-tests `/health`, `/ready`, `/api/checks` and `/metrics`
   - On push to `main` only, publishes the tested image to GHCR as `latest` and `sha-<commit>`, authenticated with the workflow `GITHUB_TOKEN` (`packages: write`)
 - **CI — Validate workflows and manifests**
   - `actionlint` for the GitHub Actions workflows
