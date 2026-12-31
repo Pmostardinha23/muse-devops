@@ -121,4 +121,4 @@ jobs:
       - name: Validate Kubernetes manifests
         run: |
           docker run --rm -v "$PWD:/repo" -w /repo ghcr.io/yannh/kubeconform:latest \
-            -strict -summary k8s/deployment.yaml k8s/service.yaml
+            -strict -summary k8s/deployment.yaml k8s/service.yaml k8s/ingress.yaml
