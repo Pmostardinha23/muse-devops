@@ -1,5 +1,7 @@
 FROM node:22-alpine
 
+RUN apk upgrade --no-cache
+
 LABEL org.opencontainers.image.source="https://github.com/Pmostardinha23/muse-devops"
 
 ENV NODE_ENV=production \
