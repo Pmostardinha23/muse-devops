@@ -1,0 +1,19 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: muse-devops
+  labels:
+    app.kubernetes.io/name: muse-devops
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: muse-devops.home
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: muse-devops
+                port:
+                  number: 80
